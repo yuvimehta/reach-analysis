@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<!-- Synthetic 3-link box robot for the Phase 1 collision check.
+     base_link at origin; link1 is a 0.4m bar along +X; link2 is a 0.4m bar along +X
+     hinged at link1's tip. At {j1:0, j2:pi} link2 folds back over base_link (a
+     non-adjacent pair -> collision). At {j1:0, j2:0} link2 extends clear. -->
+<robot name="two_link">
+  <link name="base_link">
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <box size="0.2 0.2 0.2"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="link1">
+    <collision>
+      <origin rpy="0 0 0" xyz="0.2 0 0"/>
+      <geometry>
+        <box size="0.4 0.1 0.1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="link2">
+    <collision>
+      <origin rpy="0 0 0" xyz="0.2 0 0"/>
+      <geometry>
+        <box size="0.4 0.1 0.1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="j1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <origin rpy="0 0 0" xyz="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="10" velocity="1"/>
+  </joint>
+
+  <joint name="j2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin rpy="0 0 0" xyz="0.4 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="10" velocity="1"/>
+  </joint>
+</robot>

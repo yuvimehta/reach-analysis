@@ -1,0 +1,17 @@
+---
+description: Track phase progress against the architecture; keep update.md current.
+alwaysApply: true
+---
+
+# Progress tracking
+
+Before executing any pipeline work:
+
+1. Read `final_architecture.md` to know the intended design.
+2. Read `update.md` to see what is done and what is left.
+
+Do not trawl other files to reconstruct status - `final_architecture.md` (what to build) and
+`update.md` (what is built) are the source of truth. Read further files only when the task needs them.
+
+After finishing a phase, update `update.md`: mark the phase done, and record the tech used, key files,
+and its check.

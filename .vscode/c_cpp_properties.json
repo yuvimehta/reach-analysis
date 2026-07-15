@@ -1,0 +1,37 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${workspaceFolder}/.vscode/browse.vc.db",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/home/testbench/orangewood_ws/install/dynamic_pc_filtering/include/**",
+        "/home/testbench/orangewood_ws/install/sim_services/include/**",
+        "/home/testbench/orangewood_ws/install/ros2_conveyorbelt/include/**",
+        "/home/testbench/orangewood_ws/install/robotiq_gripper/include/**",
+        "/home/testbench/orangewood_ws/install/robotiq_controllers/include/**",
+        "/home/testbench/orangewood_ws/install/robot_status_publisher/include/**",
+        "/home/testbench/orangewood_ws/install/robogpt_perception/include/**",
+        "/home/testbench/orangewood_ws/install/robogpt_agents/include/**",
+        "/home/testbench/orangewood_ws/install/process_manager/include/**",
+        "/home/testbench/orangewood_ws/install/moveit_ros_planning/include/**",
+        "/home/testbench/orangewood_ws/install/hardware_msgs/include/**",
+        "/home/testbench/orangewood_ws/install/elite_msgs/include/**",
+        "/home/testbench/orangewood_ws/install/conveyorbelt_msgs/include/**",
+        "/home/testbench/orangewood_ws/install/autospray_interfaces/include/**",
+        "/home/testbench/orangewood_ws/install/auto_train_ros/include/**",
+        "/opt/ros/humble/include/**",
+        "/home/testbench/reach_analysis/include/**",
+        "include/**",
+        "/usr/include/**"
+      ],
+      "name": "ros2",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++17"
+    }
+  ],
+  "version": 4
+}

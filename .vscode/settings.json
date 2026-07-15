@@ -1,0 +1,32 @@
+{
+    "ROS2.distro": "humble",
+    "python.autoComplete.extraPaths": [
+        "/home/testbench/orangewood_ws/install/dynamic_pc_filtering/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/sim_services/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/robotiq_gripper/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/robot_status_publisher/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/robogpt_tools/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/robogpt_perception/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/robogpt_agents/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/pymoveit2/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/process_manager/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/owl_driver/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/modbus_comm/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/hardware_msgs/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/ewellix_interfaces/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/build/elite_arm_driver",
+        "/home/testbench/orangewood_ws/install/elite_arm_driver/lib/python3.10/site-packages",
+        "/home/testbench/orangewood_ws/install/elite_msgs/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/conveyorbelt_msgs/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/camera_node_setup/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/autospray_perception/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/autospray_orchestrator/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/autospray_motion/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/autospray_interfaces/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/install/auto_train_ros/local/lib/python3.10/dist-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages",
+        "/home/testbench/orangewood_ws/src",
+        "/home/testbench/setup/pyorbbecsdk/install/lib/"
+    ]
+}
