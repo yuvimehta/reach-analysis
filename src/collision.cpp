@@ -201,6 +201,12 @@ CollisionModel loadCollisionModel(const std::string& urdf_path, double sample_st
     joint.type = j.type;
     joint.origin = toEigen(j.parent_to_joint_origin_transform);
     joint.axis = Eigen::Vector3d(j.axis.x, j.axis.y, j.axis.z);
+    if (j.limits)
+    {
+      joint.lower = j.limits->lower;
+      joint.upper = j.limits->upper;
+      joint.has_limits = true;
+    }
     out.joints.push_back(std::move(joint));
   }
 

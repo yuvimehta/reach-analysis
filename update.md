@@ -10,8 +10,8 @@ Living status of the reach-analysis pipeline (see `phase_plan.md` for the full r
 | 0 | Foundations (inputs + data model) | Done |
 | 1 | Collision subroutine | Done |
 | 2 | Pose generation | Done |
-| 3 | `run()` reachability | Not started |
-| 4 | `optimize()` neighbor pass | Not started |
+| 3 | `run()` reachability | Done |
+| 4 | `optimize()` neighbor pass | Done |
 | 5 | Outputs (summary + heat map) | Not started |
 | 6 | Interactive visualization (Display modes) | Planned (roadmap only) |
 
@@ -60,9 +60,38 @@ Living status of the reach-analysis pipeline (see `phase_plan.md` for the full r
 - Ceilings (ponytail): uniform barycentric sampling (not blue-noise); region-growing thresholds are config
   defaults; scale guard is a single bbox-extent bound.
 
+### Phase 3 - `run()` reachability (Stage 2)
+- What: per-pose solve loop - seed IK, solve, feasibility filter (soft joint limits + collision),
+  score feasible solutions by manipulability, keep the best; unreachable -> reached=false, score=0.
+  Runs parallel-for across poses.
+- Tech: hand-rolled damped-least-squares IK on the existing FK (finite-difference Jacobian, no new
+  dep - KDL/trac-ik avoided), Eigen SVD for manipulability, `std::thread` slice partitioning.
+- Files: `include/reach_analysis/run.h`, `src/run.cpp` (`jointChain`, `manipulability`, `solveIK`,
+  `run()`; internal `detectTip`, `jacobian`, `solveOne`, `parallelFor`); joint limits
+  (`lower`/`upper`/`has_limits`) added to `Joint` in `collision.h` and populated in
+  `loadCollisionModel`.
+- Check: `test/run_check.cpp` - FK-generated reachable pose stores reached=true + positive score with
+  the solution hitting the target; a 2 m out-of-reach pose stores reached=false, score=0; parallel
+  (4 threads) and serial (1 thread) runs produce an identical DB (per-pose RNG seeded by pose index).
+- Ceilings (ponytail): finite-difference Jacobian recomputes full-tree FK per column; fixed restart
+  count for multi-solution; hard-clamped joint limits (upgrade: soft-limit slack via limit_tolerance).
+
+### Phase 4 - `optimize()` neighbor pass (Stage 3)
+- What: neighbor-seeded IK improvement - for each reached pose, re-solve seeded from each spatial
+  neighbor's solution (within `radius`) and keep only strictly-higher-scoring results; repeat while
+  total-score gain exceeds `step_improvement_threshold`, bounded by `max_steps`.
+- Tech: reuses Phase 3 `solveIK`/`manipulability`; `pcl::search::KdTree` radius search (PCL already
+  linked, no new dep); double-buffered passes (read snapshot, write fresh) for order-independent,
+  parallel==serial results.
+- Files: `src/run.cpp` (`optimize()`, internal `neighbors()`), `include/reach_analysis/run.h`.
+- Check: `test/optimize_check.cpp` - total score non-decreasing across chained single passes, no
+  per-record regression, reached flags preserved, loop terminates, and parallel==serial.
+- Ceilings (ponytail): KD-tree built once (target positions static); neighbor re-solve is single-seed
+  (upgrade: also retry from `seed_state`).
+
 ## Pending phases
 
-- Phase 3-5: not started (see `phase_plan.md`).
+- Phase 5: not started (see `phase_plan.md`).
 - Phase 6: roadmap + full spec written (`phase_plan.md`, plan file); implementation deferred until
   Phases 2, 3, 5 land. Planned tech: vendored single-header `cpp-httplib` (embedded server) + standalone
   three.js (STLLoader / OrbitControls / TransformControls), pluggable `Display` seam.

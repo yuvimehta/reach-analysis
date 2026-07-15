@@ -25,9 +25,12 @@ struct Joint
   std::string name;
   std::string parent;  // parent link name
   std::string child;   // child link name
-  int type;            // mirrors urdf::Joint enum (REVOLUTE, CONTINUOUS, PRISMATIC, FIXED, ...)
+  int type;            // mirrors urdf::Joint enum (REVOLUTE=1, CONTINUOUS=2, PRISMATIC=3, FIXED=6, ...)
   Eigen::Isometry3d origin;  // parent-link -> joint-frame transform
   Eigen::Vector3d axis;      // joint axis in the joint frame
+  double lower = 0.0;        // lower position limit (rad or m); meaningful when has_limits
+  double upper = 0.0;        // upper position limit (rad or m); meaningful when has_limits
+  bool has_limits = false;   // false for CONTINUOUS/FIXED joints (unbounded / no motion)
 };
 
 /** @brief A robot's collision model: sampled link geometry + kinematic tree */

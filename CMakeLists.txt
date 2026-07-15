@@ -17,6 +17,7 @@ add_library(${PROJECT_NAME} SHARED
   src/reach_study_config.cpp
   src/collision.cpp
   src/target_pose_generator.cpp
+  src/run.cpp
 )
 target_include_directories(${PROJECT_NAME} PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
@@ -52,4 +53,18 @@ target_link_libraries(pose_gen_check PRIVATE ${PROJECT_NAME})
 add_test(
   NAME pose_gen_check
   COMMAND pose_gen_check ${CMAKE_CURRENT_SOURCE_DIR}/test/unit_square.stl
+)
+
+add_executable(run_check test/run_check.cpp)
+target_link_libraries(run_check PRIVATE ${PROJECT_NAME})
+add_test(
+  NAME run_check
+  COMMAND run_check ${CMAKE_CURRENT_SOURCE_DIR}/test/two_link.urdf ${CMAKE_CURRENT_SOURCE_DIR}/test/reach_study.yaml
+)
+
+add_executable(optimize_check test/optimize_check.cpp)
+target_link_libraries(optimize_check PRIVATE ${PROJECT_NAME})
+add_test(
+  NAME optimize_check
+  COMMAND optimize_check ${CMAKE_CURRENT_SOURCE_DIR}/test/two_link.urdf ${CMAKE_CURRENT_SOURCE_DIR}/test/reach_study.yaml
 )

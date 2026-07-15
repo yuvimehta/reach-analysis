@@ -178,6 +178,32 @@ pose_gen_check/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/pose_gen_check.dir/build.make CMakeFiles/pose_gen_check.dir/build
 .PHONY : pose_gen_check/fast
 
+#=============================================================================
+# Target rules for targets named run_check
+
+# Build rule for target.
+run_check: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 run_check
+.PHONY : run_check
+
+# fast build rule for target.
+run_check/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_check.dir/build.make CMakeFiles/run_check.dir/build
+.PHONY : run_check/fast
+
+#=============================================================================
+# Target rules for targets named optimize_check
+
+# Build rule for target.
+optimize_check: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 optimize_check
+.PHONY : optimize_check
+
+# fast build rule for target.
+optimize_check/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/optimize_check.dir/build.make CMakeFiles/optimize_check.dir/build
+.PHONY : optimize_check/fast
+
 src/collision.o: src/collision.cpp.o
 .PHONY : src/collision.o
 
@@ -225,6 +251,30 @@ src/reach_study_config.s: src/reach_study_config.cpp.s
 src/reach_study_config.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/reach_analysis.dir/build.make CMakeFiles/reach_analysis.dir/src/reach_study_config.cpp.s
 .PHONY : src/reach_study_config.cpp.s
+
+src/run.o: src/run.cpp.o
+.PHONY : src/run.o
+
+# target to build an object file
+src/run.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/reach_analysis.dir/build.make CMakeFiles/reach_analysis.dir/src/run.cpp.o
+.PHONY : src/run.cpp.o
+
+src/run.i: src/run.cpp.i
+.PHONY : src/run.i
+
+# target to preprocess a source file
+src/run.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/reach_analysis.dir/build.make CMakeFiles/reach_analysis.dir/src/run.cpp.i
+.PHONY : src/run.cpp.i
+
+src/run.s: src/run.cpp.s
+.PHONY : src/run.s
+
+# target to generate assembly for a file
+src/run.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/reach_analysis.dir/build.make CMakeFiles/reach_analysis.dir/src/run.cpp.s
+.PHONY : src/run.cpp.s
 
 src/target_pose_generator.o: src/target_pose_generator.cpp.o
 .PHONY : src/target_pose_generator.o
@@ -322,6 +372,30 @@ test/db_roundtrip.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/db_roundtrip.dir/build.make CMakeFiles/db_roundtrip.dir/test/db_roundtrip.cpp.s
 .PHONY : test/db_roundtrip.cpp.s
 
+test/optimize_check.o: test/optimize_check.cpp.o
+.PHONY : test/optimize_check.o
+
+# target to build an object file
+test/optimize_check.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/optimize_check.dir/build.make CMakeFiles/optimize_check.dir/test/optimize_check.cpp.o
+.PHONY : test/optimize_check.cpp.o
+
+test/optimize_check.i: test/optimize_check.cpp.i
+.PHONY : test/optimize_check.i
+
+# target to preprocess a source file
+test/optimize_check.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/optimize_check.dir/build.make CMakeFiles/optimize_check.dir/test/optimize_check.cpp.i
+.PHONY : test/optimize_check.cpp.i
+
+test/optimize_check.s: test/optimize_check.cpp.s
+.PHONY : test/optimize_check.s
+
+# target to generate assembly for a file
+test/optimize_check.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/optimize_check.dir/build.make CMakeFiles/optimize_check.dir/test/optimize_check.cpp.s
+.PHONY : test/optimize_check.cpp.s
+
 test/pose_gen_check.o: test/pose_gen_check.cpp.o
 .PHONY : test/pose_gen_check.o
 
@@ -346,6 +420,30 @@ test/pose_gen_check.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/pose_gen_check.dir/build.make CMakeFiles/pose_gen_check.dir/test/pose_gen_check.cpp.s
 .PHONY : test/pose_gen_check.cpp.s
 
+test/run_check.o: test/run_check.cpp.o
+.PHONY : test/run_check.o
+
+# target to build an object file
+test/run_check.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_check.dir/build.make CMakeFiles/run_check.dir/test/run_check.cpp.o
+.PHONY : test/run_check.cpp.o
+
+test/run_check.i: test/run_check.cpp.i
+.PHONY : test/run_check.i
+
+# target to preprocess a source file
+test/run_check.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_check.dir/build.make CMakeFiles/run_check.dir/test/run_check.cpp.i
+.PHONY : test/run_check.cpp.i
+
+test/run_check.s: test/run_check.cpp.s
+.PHONY : test/run_check.s
+
+# target to generate assembly for a file
+test/run_check.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_check.dir/build.make CMakeFiles/run_check.dir/test/run_check.cpp.s
+.PHONY : test/run_check.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -357,14 +455,19 @@ help:
 	@echo "... test"
 	@echo "... collision_check"
 	@echo "... db_roundtrip"
+	@echo "... optimize_check"
 	@echo "... pose_gen_check"
 	@echo "... reach_analysis"
+	@echo "... run_check"
 	@echo "... src/collision.o"
 	@echo "... src/collision.i"
 	@echo "... src/collision.s"
 	@echo "... src/reach_study_config.o"
 	@echo "... src/reach_study_config.i"
 	@echo "... src/reach_study_config.s"
+	@echo "... src/run.o"
+	@echo "... src/run.i"
+	@echo "... src/run.s"
 	@echo "... src/target_pose_generator.o"
 	@echo "... src/target_pose_generator.i"
 	@echo "... src/target_pose_generator.s"
@@ -377,9 +480,15 @@ help:
 	@echo "... test/db_roundtrip.o"
 	@echo "... test/db_roundtrip.i"
 	@echo "... test/db_roundtrip.s"
+	@echo "... test/optimize_check.o"
+	@echo "... test/optimize_check.i"
+	@echo "... test/optimize_check.s"
 	@echo "... test/pose_gen_check.o"
 	@echo "... test/pose_gen_check.i"
 	@echo "... test/pose_gen_check.s"
+	@echo "... test/run_check.o"
+	@echo "... test/run_check.i"
+	@echo "... test/run_check.s"
 .PHONY : help
 
 
